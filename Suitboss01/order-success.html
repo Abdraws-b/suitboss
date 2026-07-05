@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission Received | Suit Boss Atelier</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="atelier-ambient-bg">
+    <header class="atelier-header internal-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">Suit Boss</a>
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Lookbook</a></li>
+                    <li><a href="custom-order.html">Bespoke Pre-Order</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="success-viewport">
+        <section class="success-card text-center">
+            <div class="success-icon-wrapper">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#cca43b" stroke-width="1.5">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            
+            <div class="success-message-block">
+                <span class="receipt-label">Commission Reference ID</span>
+                <h2 id="receipt-id-placeholder" class="receipt-id">SB-LOADING</h2>
+            </div>
+            <div class="success-action-group">
+                <button id="btn-success-to-dash" class="btn-premium-primary">View Production Ledger</button>
+                <a href="index.html" class="btn-premium-secondary">Return to Lookbook</a>
+            </div>
+        </section>
+    </main>
+    <script type="module">
+        // Read URL query parameters to pluck the newly generated Firestore ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const activeOrderId = urlParams.get('orderRef') || 'PENDING';
+
+        const receiptEl = document.getElementById('receipt-id-placeholder');
+        if (receiptEl) {
+            receiptEl.textContent = `SB-${activeOrderId.toUpperCase()}`;
+        }
+
+        // Direct routing intercept to fire the SPA studio workspace view layer instantly
+        const dashBtn = document.getElementById('btn-success-to-dash');
+        if (dashBtn) {
+            dashBtn.addEventListener('click', () => {
+                // Re-route back to index with hash parameters so your router naturally handles view mounting
+                window.location.href = "index.html#dashboard";
+            });
+        }
+    </script>
+</body>
+</html>
